@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tern Orchestrator"
+  short_description: "Coordinate workers with a dedicated Codex planner"
+  default_prompt: "Use $tern-orchestrator to coordinate this task with one Codex planner and separate workers."
