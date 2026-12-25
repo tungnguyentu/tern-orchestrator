@@ -24,8 +24,8 @@ def parse():
     reg = commands.add_parser('register')
     reg.add_argument('name')
     reg.add_argument('--kind', choices=['native','tern','codex','claude'], required=True)
-    for sub in (add, reg):
-        sub.add_argument('--role', choices=['worker','verifier'], default='worker')
+    add.add_argument('--role', choices=['worker','verifier'], default='worker')
+    reg.add_argument('--role', choices=['worker','verifier','planner'], default='worker')
     commands.add_parser('claim').add_argument('--agent')
     commands.add_parser('heartbeat').add_argument('token')
     finish = commands.add_parser('finish')
@@ -129,6 +129,9 @@ def execute(db, a):
     elif a.cmd == 'register':
         if not a.name.strip():
             raise ValueError('Empty agent')
+        if a.role == 'planner' and (a.kind != 'tern' or
+                db.execute("SELECT 1 FROM agents WHERE role='planner'").fetchone()):
+            raise ValueError('Only one Tern planner may be reserved')
         db.execute('INSERT INTO agents VALUES (?,?,?)', (a.name, a.kind, a.role))
     elif a.cmd == 'add':
         if not a.brief.strip() or not a.id.strip() or ',' in a.id or a.id != a.id.strip():

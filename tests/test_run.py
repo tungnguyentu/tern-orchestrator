@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "tern-orchestrator" / "scripts"
 
 FAKE = """#!/usr/bin/env python3
 import json, sys, time

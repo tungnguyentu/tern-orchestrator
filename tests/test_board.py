@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-BOARD = Path(__file__).resolve().parents[1] / 'scripts' / 'board.py'
+BOARD = Path(__file__).resolve().parents[1] / 'skills' / 'tern-orchestrator' / 'scripts' / 'board.py'
 
 
 class BoardTests(unittest.TestCase):

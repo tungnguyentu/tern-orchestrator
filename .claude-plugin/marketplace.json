@@ -1,0 +1,14 @@
+{
+  "name": "tern-orchestrator",
+  "description": "Tern Orchestrator plugin for Claude Code and Codex",
+  "owner": {
+    "name": "tungnguyentu"
+  },
+  "plugins": [
+    {
+      "name": "tern-orchestrator",
+      "source": "./",
+      "description": "Coordinate Claude Code or Codex workers with one dedicated Codex planner, a SQLite task queue and an independent verifier."
+    }
+  ]
+}

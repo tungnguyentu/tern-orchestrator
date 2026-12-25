@@ -1,0 +1,24 @@
+{
+  "name": "tern-orchestrator",
+  "version": "0.1.0",
+  "description": "Coordinate Claude Code or Codex workers with one dedicated Codex planner, a SQLite task queue and an independent verifier.",
+  "author": {
+    "name": "tungnguyentu"
+  },
+  "homepage": "https://github.com/tungnguyentu/tern-orchestrator",
+  "repository": "https://github.com/tungnguyentu/tern-orchestrator",
+  "keywords": ["orchestration", "multi-agent", "planner", "codex", "tern"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Tern Orchestrator",
+    "shortDescription": "Coordinate workers with a dedicated Codex planner",
+    "longDescription": "Coordinate Claude Code or Codex workers with one dedicated Codex planner, a SQLite task queue and an independent verifier.",
+    "developerName": "tungnguyentu",
+    "category": "Coding",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/tungnguyentu/tern-orchestrator",
+    "defaultPrompt": [
+      "Coordinate this task with one Codex planner and separate workers."
+    ]
+  }
+}
